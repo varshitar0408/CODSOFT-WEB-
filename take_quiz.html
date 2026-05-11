@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Take Quiz</title>
+</head>
+
+<body class="container mt-5">
+
+<h2>Take Quiz</h2>
+
+<form method="POST">
+
+{% for q in questions %}
+
+<div class="card p-3 mb-3">
+
+    <h5>{{ q['question'] }}</h5>
+
+    <input type="radio"
+    name="{{ q['id'] }}"
+    value="{{ q['option1'] }}">
+    {{ q['option1'] }}
+    <br>
+
+    <input type="radio"
+    name="{{ q['id'] }}"
+    value="{{ q['option2'] }}">
+    {{ q['option2'] }}
+    <br>
+
+    <input type="radio"
+    name="{{ q['id'] }}"
+    value="{{ q['option3'] }}">
+    {{ q['option3'] }}
+    <br>
+
+    <input type="radio"
+    name="{{ q['id'] }}"
+    value="{{ q['option4'] }}">
+    {{ q['option4'] }}
+    <br>
+
+</div>
+
+{% endfor %}
+
+<button class="btn btn-success">
+    Submit Quiz
+</button>
+
+</form>
+
+</body>
+</html>
